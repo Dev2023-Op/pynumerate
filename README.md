@@ -5,7 +5,7 @@ Pynumerate is a osint tool for web applications that brings most of your scans i
 
 ## Feature Poll
 
-The next release is version 1.2, if you would like to vote on a feature to be added please go to https://github.com/Dev2023-Op/pynumerate/discussions/24
+The next release is version 1.3, if you would like to vote on a feature to be added please go to https://github.com/Dev2023-Op/pynumerate/discussions/24
 
 ## Contents
 - [Disclaimer](#disclaimer)
