@@ -37,7 +37,8 @@ pynumerate
 ```
 
 ### Supported versions
-- Version 1.1
+- [Version 1.2](https://github.com/Dev2023-Op/pynumerate/releases/tag/V1.2)
+- [Version 1.1](https://github.com/Dev2023-Op/pynumerate/releases/tag/v1.1)
 
 ### Installing and Updateing unreleased versions
 ⚠️ WARNING ⚠️ Only use the below if you are confident in using unsupported versions

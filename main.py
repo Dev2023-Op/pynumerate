@@ -22,7 +22,21 @@ class Console(cmd.Cmd):
 		exit()
 	
 	def do_modules(self, arg):
-		"""Access the module function\nType modules help for more information"""
+		"""
+		usage:
+			modules [command] [options]
+
+		subcommands:
+			list:
+				list the installed modules
+				eg: modules list
+			use:
+				use a installed module
+				eg: modules use [module] [options]
+			help:
+				get the help page of a module
+				eg: modules help [module]
+		"""
 		args = arg.split()
 		
 		if args[0] == "use":
@@ -50,9 +64,17 @@ class Console(cmd.Cmd):
 		elif args[0] == "list":
 			modules.list()
 		elif args[0] == "help":
-			modules.help()
+			try:
+				modules.help(args[1])
+			except IndexError:
+				print("Usage: modules help [module]")
 		else:
 			modules.list()
+
+	def do_clear(self, arg):
+		"""Clear the terminal"""
+		print("\033[H\033[2J", end="")
+
 		
 if __name__ == '__main__':
 	try:
