@@ -30,9 +30,9 @@ try:
 		try:
 	
 			if r != "":
-				if "404" not in r:
+				if "error" not in r.text.lower() and "went wrong" not in r.text.lower() and "forbidden" not in r.text.lower():
 					print(f"{GREEN}[*] Page Found: {target}/{item}")
-		except UnboundLocalError as e:
+		except (UnboundLocalError,NameError):
 			pass
 		r = ""
 
