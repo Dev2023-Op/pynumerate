@@ -54,7 +54,7 @@ class Console(cmd.Cmd):
 
 					if target != "":
 						sys.argv.append(target)
-					
+
 					i = 0
 					for item in args:
 						if i == 0 or i == 1:
@@ -85,6 +85,14 @@ class Console(cmd.Cmd):
 		print("\033[H\033[2J", end="")
 
 	def do_set(self, arg):
+		"""
+		Defines a reusable variable for all modules.
+		
+		Usage: set [variable] [value]
+
+		Supported variables:
+		- Target
+		"""
 		global target
 		args = arg.split()
 		allowed_vars = ["target"]
