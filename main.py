@@ -52,16 +52,19 @@ class Console(cmd.Cmd):
 					
 					sys.argv = [script]
 
-					if target != "":
-						sys.argv.append(target)
-
 					i = 0
+					a = True
 					for item in args:
-						if i == 0 or i == 1:
+						if i == 0 or i == 1 or i == 3:
 							i += 1
+						elif i == 3:
+							a = False
+							sys.argv.append(item)
 						else:
 							sys.argv.append(item)
-					
+
+					if a == True and target != "":
+						sys.argv.append(target)
 				except IndexError:
 					print(f"{YELLOW}[*] You are missing opptions. enter help if you need it{RESET}")
 				try:
