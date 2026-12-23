@@ -2,6 +2,7 @@ import requests
 import sys
 import subprocess
 from colours import RED, GREEN, YELLOW, BLUE, BOLD, RESET
+from errors import *
 
 subdoms = []
 dirs = []
@@ -71,19 +72,28 @@ def directorys():
 		
 def s3():
 	global subdoms
-	for item in subdoms:
-		cmd = "aws s3 ls s3://" + item + " --no-sign-request"
-		result = subprocess.run(cmd, capture_output=True, text=True, shell=True)
-		if "ERROR" not in result.stdout and "ERROR" not in result.stderr:
-			print(f"[*] S3 bucket found: s3://{item}")
+	try:
+		result = str(subprocess.run("aws", capture_output=True, text=True, shell=False))
+	except FileNotFoundError:
+		raise DependencyError
+		pass
+	if result.returncode == 0:
+		for item in subdoms:
+			cmd = "aws s3 ls s3://" + item + " --no-sign-request"
+			result = subprocess.run(cmd, capture_output=True, text=True, shell=False)
+			if "ERROR" not in result.stdout and "ERROR" not in result.stderr:
+				print(f"[*] S3 bucket found: s3://{item}")
 
 if target.startswith("https://"):
-    clean_url = url.removeprefix("https://")
+	clean_url = url.removeprefix("https://")
 elif target.startswith("http://"):
-    clean_url = url.removeprefix("http://")
+	clean_url = url.removeprefix("http://")
 try:
 	subdomains()
-	s3()
+	try:
+		s3()
+	except DependencyError:
+		print(f"{RED}[*] Error: AWS cli does not seem to be installed globaly {RESET}")
 except KeyboardInterrupt:
 	print()
 	print("exiting")
