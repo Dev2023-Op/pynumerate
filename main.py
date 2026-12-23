@@ -6,6 +6,8 @@ import runpy
 import random
 from colours import RED, GREEN, YELLOW, BLUE, BOLD, RESET
 
+target = ""
+
 def art():
 	files = os.listdir(os.path.dirname(os.path.abspath(__file__)) + "/resources/art/")
 	choice = os.path.dirname(os.path.abspath(__file__)) + "/resources/art/" + random.choice(files)
@@ -37,6 +39,7 @@ class Console(cmd.Cmd):
 				get the help page of a module
 				eg: modules help [module]
 		"""
+		global target
 		args = arg.split()
 		
 		if args[0] == "use":
@@ -44,15 +47,21 @@ class Console(cmd.Cmd):
 			try:
 				try:
 					dir = os.path.dirname(os.path.abspath(__file__))
+					
 					script = dir + "/modules/" + args[1] + "/main.py"
+					
 					sys.argv = [script]
+
+					if target != "":
+						sys.argv.append(target)
+					
 					i = 0
 					for item in args:
 						if i == 0 or i == 1:
 							i += 1
 						else:
 							sys.argv.append(item)
-                    
+					
 				except IndexError:
 					print(f"{YELLOW}[*] You are missing opptions. enter help if you need it{RESET}")
 				try:
@@ -75,6 +84,23 @@ class Console(cmd.Cmd):
 		"""Clear the terminal"""
 		print("\033[H\033[2J", end="")
 
+	def do_set(self, arg):
+		global target
+		args = arg.split()
+		allowed_vars = ["target"]
+
+		c = False
+		
+		for item in allowed_vars:
+			if item in args:
+				c = True
+
+		if c == True:
+			if args[0] == "target":
+				target = args[1]
+			print(f"{GREEN}[*] Set {args[0]} to {args[1]}")
+		else:
+			print(f"{YELLOW}[*] You are missing arguments")
 		
 if __name__ == '__main__':
 	try:
