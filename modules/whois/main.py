@@ -12,7 +12,7 @@ def main():
 	except whois.exceptions.WhoisError:
 		print(f"{YELLOW}[*] Invalid URL")
 	try:
-		print(GREEN + scan + RESET)
+		print(GREEN + str(scan) + RESET)
 	except UnboundLocalError:
 		pass
 try:
