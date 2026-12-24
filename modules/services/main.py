@@ -105,9 +105,10 @@ def main():
     global content
     
     if "http://" not in target.lower() and "https://" not in target.lower():
-        if input("HTTP or HTTPS?").lower() == "http":
+        i = input("HTTP or HTTPS?").lower()
+        if i == "http":
             target = "http://" + target
-        elif input("HTTP or HTTPS?").lower() == "https":
+        elif i == "https":
             target = "https://" + target
         else:
             print("invalid input")
@@ -132,6 +133,7 @@ def main():
     shopify()
     wix()
     gtm()
+    cloudflare()
     handlebars()
     apple_login()
     jquery()
@@ -141,17 +143,9 @@ def main():
     intercom()
     lucide()
     tealium()
-    
+
 try:
 	main()
 except KeyboardInterrupt:
 	print()
 	print("exiting")
-
-if __name__ == "__main__":
-	try:
-		main()
-	except KeyboardInterrupt:
-		print()
-		print("exiting")
-	exit()
