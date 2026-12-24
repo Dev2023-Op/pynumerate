@@ -126,24 +126,31 @@ def main():
         print(f"{GREEN}[*] The target is powered by {r.headers['X-Powered-By']}")
     except KeyError:
         pass
-            
+    
+    # Content Generators        
     wp()
     drupal()
-    yoast()
     shopify()
     wix()
-    gtm()
-    cloudflare()
     handlebars()
-    apple_login()
-    jquery()
-    sentry()
-    unpkg()
-    anubis()
-    intercom()
-    lucide()
-    tealium()
 
+    ## CDN
+    unpkg()
+    cloudflare()
+
+    ## Captcha
+    anubis()
+
+    ## Other
+    lucide()
+    yoast()
+    sentry()
+    jquery()
+    intercom()
+    apple_login()
+    tealium()
+    gtm()
+    
 try:
 	main()
 except KeyboardInterrupt:
