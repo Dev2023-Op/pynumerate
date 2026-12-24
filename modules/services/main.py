@@ -78,6 +78,26 @@ def unpkg():
     if "https://unpkg.com" in content:
         print(f"{GREEN}[*] The target is using unpkg{RESET}")
 
+def anubis():
+    global content
+    if "Making sure you're not a bot!" in content:
+        print(f"{GREEN}[*] The target is using anubis{RESET}")
+
+def intercom():
+    global content
+    if '<div data-testid="launcher-default-open-icon" class="intercom' in content:
+        print(f"{GREEN}[*] The target is using intercom{RESET}")
+
+def lucide():
+    global content
+    if 'class="lucide' in content:
+        print(f"{GREEN}[*] The target is using lucide{RESET}")
+
+def tealium():
+    global content
+    if "tealium-" in content:
+        print(f"{GREEN}[*] The target is using tealium{RESET}")
+
 def main():
     global headers
     global target
@@ -117,7 +137,11 @@ def main():
     jquery()
     sentry()
     unpkg()
-
+    anubis()
+    intercom()
+    lucide()
+    tealium()
+    
 try:
 	main()
 except KeyboardInterrupt:
